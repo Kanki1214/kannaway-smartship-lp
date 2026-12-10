@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>スマートシップとオーナーズクラブ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fff6e9;
+        --bg-soft: #ffefd9;
+        --card: #fffdf8;
+        --ink: #4a3428;
+        --ink-soft: #7a5f4d;
+        --line: #f0ddc4;
+        --pink: #e86a8a;
+        --pink-soft: #fdeef2;
+        --gold: #d99a26;
+        --gold-soft: #fdf3da;
+        --green: #5d9b6a;
+        --green-soft: #ecf5ec;
+        --blue: #4d8fb8;
+        --blue-soft: #eaf3f9;
+        --purple: #8a6fc0;
+        --purple-soft: #f1ecfa;
+        --shadow: 0 6px 20px rgba(160, 110, 50, 0.10);
+        --radius: 22px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #2b211b;
+          --bg-soft: #33271f;
+          --card: #3a2d24;
+          --ink: #f5e8d8;
+          --ink-soft: #d8c3ab;
+          --line: #554334;
+          --pink: #f09bb4;
+          --pink-soft: #46303a;
+          --gold: #eebd63;
+          --gold-soft: #463a24;
+          --green: #93c79c;
+          --green-soft: #2f4234;
+          --blue: #8fc0dd;
+          --blue-soft: #2c3d49;
+          --purple: #bfa8e8;
+          --purple-soft: #3d3350;
+          --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+        line-height: 1.85;
+        font-size: 16px;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 8px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--card);
+        border: 2px solid var(--line);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: 30px 22px 26px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute; inset: 0 0 auto 0; height: 10px;
+        background: repeating-linear-gradient(90deg,
+          var(--pink) 0 46px, var(--gold) 46px 92px,
+          var(--green) 92px 138px, var(--blue) 138px 184px,
+          var(--purple) 184px 230px);
+        opacity: .75;
+      }
+      .hero-badge {
+        display: inline-block;
+        background: var(--gold-soft);
+        color: var(--gold);
+        font-weight: 800;
+        font-size: 0.82rem;
+        letter-spacing: .08em;
+        border-radius: 999px;
+        padding: 4px 16px;
+        margin-top: 6px;
+      }
+      h1 {
+        font-size: clamp(1.65rem, 6vw, 2.3rem);
+        font-weight: 800;
+        line-height: 1.45;
+        margin: 14px 0 6px;
+      }
+      h1 .accent-pink { color: var(--pink); }
+      h1 .accent-gold { color: var(--gold); }
+      .hero-chosu { width: 108px; height: auto; margin: 4px auto 2px; display: block; }
+      .hero-lead { color: var(--ink-soft); font-size: 1.02rem; margin: 8px auto 4px; max-width: 34em; }
+
+      /* ---------- Video ---------- */
+      .video-box { margin: 18px 0 4px; }
+      .video-label {
+        display: inline-flex; align-items: center; gap: 7px;
+        font-weight: 800; font-size: .9rem;
+        color: var(--ink-soft);
+        margin-bottom: 8px;
+      }
+      .video-label .dot {
+        width: 10px; height: 10px; border-radius: 50%;
+        background: var(--pink); flex: none;
+      }
+      video {
+        width: 100%; height: auto; display: block;
+        border-radius: 18px;
+        border: 2px solid var(--line);
+        background: #fdf3df;
+        aspect-ratio: 3 / 2;
+      }
+
+      /* ---------- Sections ---------- */
+      section.card {
+        background: var(--card);
+        border: 2px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 26px 22px 24px;
+        margin-top: 26px;
+      }
+      .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+      .sec-num {
+        flex: none;
+        width: 42px; height: 42px;
+        border-radius: 14px;
+        display: grid; place-items: center;
+        font-weight: 800; font-size: 1.15rem; color: #fff;
+      }
+      .num-pink { background: var(--pink); }
+      .num-gold { background: var(--gold); }
+      .num-green { background: var(--green); }
+      .num-blue { background: var(--blue); }
+      .num-purple { background: var(--purple); }
+      h2 { font-size: clamp(1.25rem, 4.6vw, 1.55rem); font-weight: 800; line-height: 1.5; margin: 0; }
+      h3 {
+        font-size: 1.08rem; font-weight: 800;
+        margin: 24px 0 8px;
+        padding-left: 12px;
+        border-left: 5px solid var(--gold);
+        line-height: 1.5;
+      }
+      p { margin: 10px 0; }
+      ul.points { list-style: none; margin: 12px 0; padding: 0; }
+      ul.points li {
+        position: relative;
+        padding: 4px 0 4px 30px;
+        margin: 6px 0;
+      }
+      ul.points li::before {
+        content: "✓";
+        position: absolute; left: 0; top: 3px;
+        width: 22px; height: 22px;
+        border-radius: 50%;
+        background: var(--green-soft); color: var(--green);
+        font-size: .8rem; font-weight: 800;
+        display: grid; place-items: center;
+      }
+      strong.hl { color: var(--pink); }
+      strong.hl-gold { color: var(--gold); }
+      .big-num { font-size: 1.25em; font-weight: 800; }
+
+      .callout {
+        border-radius: 16px;
+        padding: 16px 18px;
+        margin: 18px 0;
+        font-weight: 500;
+      }
+      .callout-pink { background: var(--pink-soft); }
+      .callout-gold { background: var(--gold-soft); }
+      .callout-green { background: var(--green-soft); }
+      .callout-blue { background: var(--blue-soft); }
+      .callout p { margin: 4px 0; }
+      .callout .callout-title { font-weight: 800; margin-bottom: 6px; }
+
+      .note-small { font-size: .82rem; color: var(--ink-soft); margin-top: 14px; }
+
+      /* ---------- Check cards ---------- */
+      .check-grid { display: grid; gap: 14px; margin: 16px 0 6px; }
+      @media (min-width: 640px) { .check-grid { grid-template-columns: repeat(3, 1fr); } }
+      .check-card {
+        border-radius: 18px;
+        padding: 18px 16px 14px;
+        border: 2px dashed var(--line);
+        background: var(--card);
+      }
+      .check-card.c1 { background: var(--pink-soft); border-color: transparent; }
+      .check-card.c2 { background: var(--gold-soft); border-color: transparent; }
+      .check-card.c3 { background: var(--blue-soft); border-color: transparent; }
+      .check-card .check-no {
+        display: inline-grid; place-items: center;
+        width: 34px; height: 34px; border-radius: 50%;
+        color: #fff; font-weight: 800; font-size: 1.05rem;
+        margin-bottom: 8px;
+      }
+      .c1 .check-no { background: var(--pink); }
+      .c2 .check-no { background: var(--gold); }
+      .c3 .check-no { background: var(--blue); }
+      .check-card h4 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 800; line-height: 1.5; }
+      .check-card p { margin: 0; font-size: .92rem; color: var(--ink-soft); line-height: 1.7; }
+
+      /* ---------- 口数 cards ---------- */
+      .kuchi-grid { display: grid; gap: 14px; margin: 16px 0 6px; }
+      @media (min-width: 560px) { .kuchi-grid { grid-template-columns: 1fr 1fr; } }
+      .kuchi-card {
+        border-radius: 18px;
+        text-align: center;
+        padding: 20px 14px 16px;
+      }
+      .kuchi-card.max { background: var(--gold-soft); }
+      .kuchi-card.base { background: var(--green-soft); }
+      .kuchi-card .cond { font-weight: 800; font-size: .98rem; }
+      .kuchi-card .kuchi {
+        font-size: 2.3rem; font-weight: 800; line-height: 1.2; margin: 4px 0 2px;
+      }
+      .kuchi-card.max .kuchi { color: var(--gold); }
+      .kuchi-card.base .kuchi { color: var(--green); }
+      .kuchi-card .kuchi small { font-size: 1.1rem; }
+      .kuchi-card .sub { font-size: .85rem; color: var(--ink-soft); }
+
+      /* ---------- Stars ---------- */
+      .stars { display: grid; gap: 12px; margin: 16px 0 4px; }
+      @media (min-width: 640px) { .stars { grid-template-columns: repeat(3, 1fr); } }
+      .star-item {
+        background: var(--gold-soft);
+        border-radius: 16px;
+        padding: 16px 12px;
+        text-align: center;
+        font-weight: 800;
+        font-size: .98rem;
+        line-height: 1.6;
+      }
+      .star-item .star { color: var(--gold); font-size: 1.3rem; display: block; margin-bottom: 4px; }
+
+      .divider-chosu { text-align: center; margin: 30px 0 0; }
+      .divider-chosu img { width: 74px; height: auto; opacity: .95; }
+
+      footer {
+        text-align: center;
+        color: var(--ink-soft);
+        padding: 30px 16px 26px;
+        font-size: .9rem;
+      }
+      footer .creator { font-weight: 800; color: var(--ink); letter-spacing: .04em; }
+      footer .heart { color: var(--pink); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ===== トップ ===== -->
+      <header class="hero">
+        <span class="hero-badge">キャナウェイからのお知らせ</span>
+        <h1>スマートシップと<br /><span class="accent-pink">オーナーズクラブ</span></h1>
+        <img class="hero-chosu" src="assets/chosu-smile.png" alt="案内役のキャラクター「ちょす」" />
+        <p class="hero-lead">毎月のお買い物を続けるだけで、うれしい権利が積み上がっていきます。スマートシップの確認ポイントと、オーナーズクラブの仕組みを、ちょすがご案内します。</p>
+        <div class="video-box">
+          <span class="video-label"><span class="dot"></span>ちょすのごあいさつ</span>
+          <video controls playsinline preload="metadata" poster="assets/poster-smartship-chosu-01-intro.jpg" src="assets/smartship-chosu-01-intro.mp4"></video>
+        </div>
+      </header>
+
+      <!-- ===== 1. スマートシップ ===== -->
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-num num-pink">1</span>
+          <h2>スマートシップのご確認とお願い</h2>
+        </div>
+        <ul class="points">
+          <li>スマートシップは、<strong class="hl">毎月15日までに正常に注文が完了していること</strong>が重要です</li>
+          <li>12月からは、30BVや110BV購入の方も含め、15日までの完了が必要となります</li>
+          <li>余裕を持って<strong class="hl">毎月10日頃、遅くとも13日まで</strong>の設定・確認がおすすめです</li>
+        </ul>
+        <div class="video-box">
+          <span class="video-label"><span class="dot"></span>ちょす動画：スマートシップのお願い</span>
+          <video controls playsinline preload="metadata" poster="assets/poster-smartship-chosu-02a-smartship.jpg" src="assets/smartship-chosu-02a-smartship.mp4"></video>
+        </div>
+
+        <h3>本日中にご確認いただきたい3項目</h3>
+        <div class="check-grid">
+          <div class="check-card c1">
+            <span class="check-no">1</span>
+            <h4>注文商品の確認</h4>
+            <p>商品内容や数量に変更がないか</p>
+          </div>
+          <div class="check-card c2">
+            <span class="check-no">2</span>
+            <h4>お支払い方法の確認</h4>
+            <p>クレジットカードの有効期限・利用限度額・登録情報などに問題がないか</p>
+          </div>
+          <div class="check-card c3">
+            <span class="check-no">3</span>
+            <h4>お届け先の確認</h4>
+            <p>住所や配送先に変更がないか</p>
+          </div>
+        </div>
+        <p>当日付で設定される場合は、<strong class="hl">22時頃まで</strong>を目安にお手続きをお願いいたします。</p>
+        <div class="video-box">
+          <span class="video-label"><span class="dot"></span>ちょす動画：確認の3つのポイント</span>
+          <video controls playsinline preload="metadata" poster="assets/poster-smartship-chosu-02b-check.jpg" src="assets/smartship-chosu-02b-check.mp4"></video>
+        </div>
+
+        <h3>ご注文後の確認もお忘れなく</h3>
+        <p>設定しただけで安心せず、<strong class="hl">翌日には必ず購入履歴、または注文確認メールをご確認ください</strong>。カード決済やシステム上の問題など、予期せぬトラブルが発生する可能性があります。万が一、注文が正常に完了していない場合でも、早期に発見することで対応できる可能性が高まります。</p>
+
+        <h3>注文に問題があった場合</h3>
+        <p>購入履歴をご確認いただき、不明点や異常がございましたら、速やかに<strong class="hl">カスタマーサポート、ご紹介者、または吉澤</strong>までご相談ください。カード情報などの再設定が必要な場合は、15日22時頃までを目安に対応を完了させてください。</p>
+        <p class="note-small">※締切直前のお手続きやトラブル発生時の注文成立・救済措置を保証するものではありませんので、できるだけ早めの対応をお願いいたします。</p>
+
+        <div class="callout callout-pink">
+          <p class="callout-title">🌟 大切な習慣</p>
+          <p>スマートシップは「設定すること」だけでなく、<strong>「正常に注文が完了したことを確認する」までを習慣にしていただくこと</strong>が大切です。今月も余裕を持ったご確認とお手続きをお願いいたします。</p>
+        </div>
+      </section>
+
+      <!-- ===== 2. オーナーズクラブって？ ===== -->
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-num num-gold">2</span>
+          <h2>オーナーズクラブって？</h2>
+        </div>
+        <p>ケリー社長より生まれた、新しい制度です。</p>
+        <div class="callout callout-gold">
+          <p>オーナーズクラブとは、<strong>日本のキャナウェイの一年間のサルヴェの売り上げの1％を、みんなで分ける制度</strong>です。</p>
+        </div>
+        <ul class="points">
+          <li>キャナウェイに早くご縁があった方のほうがお得な制度です</li>
+          <li>サルヴェだけでなく、会社の他の製品のオーナーズクラブもどんどん積み重なっていきます</li>
+          <li>ご紹介できなくてもオッケー。自分の健康を守り、購入しているだけでオッケーです</li>
+          <li>ネットワークビジネスが苦手な方も心配なしです</li>
+        </ul>
+        <div class="video-box">
+          <span class="video-label"><span class="dot"></span>ちょす動画：オーナーズクラブ編（完成版・約2分）</span>
+          <video controls playsinline preload="metadata" poster="assets/poster-owners-club-full.jpg" src="assets/owners-club-full.mp4"></video>
+        </div>
+      </section>
+
+      <!-- ===== 3. サルヴェの権利を維持するには ===== -->
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-num num-green">3</span>
+          <h2>サルヴェの権利を維持するには</h2>
+        </div>
+        <ul class="points">
+          <li>サルヴェのオーナーズクラブの権利は、<strong class="hl">11月30日までにブランドアンバサダーとして会員登録された方</strong>にあります（新規の受付は終了しました）</li>
+          <li>権利を維持するには、その後、スマートシップ（購入予約・定期購入）を<strong class="hl">毎月15日までに完了し続けること</strong>が条件です</li>
+          <li>トラブル処理も含め15日までに完了必須のため、<strong class="hl">10日までの購入設定</strong>がおすすめです</li>
+        </ul>
+        <h3>サルヴェの口数</h3>
+        <div class="kuchi-grid">
+          <div class="kuchi-card max">
+            <div class="cond">110BV以上の決済で</div>
+            <div class="kuchi">7<small>口</small></div>
+            <div class="sub">サルヴェ オーナーズクラブ</div>
+          </div>
+          <div class="kuchi-card base">
+            <div class="cond">110BV未満の決済で</div>
+            <div class="kuchi">1<small>口</small></div>
+            <div class="sub">サルヴェ オーナーズクラブ</div>
+          </div>
+        </div>
+        <p class="note-small">※購入内容で口数が変わってきます。一回でもボリュームが下がると、そちらに合わせられます。1年単位で見直しも可能です。</p>
+        <ul class="points">
+          <li>これから<strong class="hl-gold">7年間、毎年1回</strong>、1年間の売上の合計を口数にあわせて分配されます</li>
+          <li>締切後は7年間、追加で入ることはできません</li>
+          <li>サルヴェを買わないといけないのではなく、<strong>会社の製品の購入ならなんでもよい</strong>ので、購入を続けるだけでいただける権利です</li>
+        </ul>
+        <div class="video-box">
+          <span class="video-label"><span class="dot"></span>ちょす動画：サルヴェの権利を守るには</span>
+          <video controls playsinline preload="metadata" poster="assets/poster-smartship-chosu-03-salve.jpg" src="assets/smartship-chosu-03-salve.mp4"></video>
+        </div>
+      </section>
+
+      <!-- ===== 4. ピュアゴールド ===== -->
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-num num-blue">4</span>
+          <h2>ピュアゴールドのオーナーズクラブもスタートしました</h2>
+        </div>
+        <p>12月からは、第2弾<strong class="hl">「ピュアゴールドのオーナーズクラブ」</strong>も始まりました。</p>
+        <ul class="points">
+          <li>対象は、<strong class="hl">5月末までにご縁のあった方</strong>です</li>
+          <li>仕組みはサルヴェと同じイメージで、日本のピュアゴールドの売り上げの一部を、権利を持っているみんなで分け合う制度です</li>
+          <li>会社の製品をなんでも1つ購入しているだけで、1口いただけます</li>
+          <li>手続きはスマートシップ1つで、すべて自動エントリーされていきます</li>
+        </ul>
+        <h3>ピュアゴールドの口数</h3>
+        <div class="kuchi-grid">
+          <div class="kuchi-card max">
+            <div class="cond">110PV以上の決済で</div>
+            <div class="kuchi">4<small>口</small></div>
+            <div class="sub">ピュアゴールド オーナーズクラブ</div>
+          </div>
+          <div class="kuchi-card base">
+            <div class="cond">110PV未満の決済で</div>
+            <div class="kuchi">1<small>口</small></div>
+            <div class="sub">ピュアゴールド オーナーズクラブ</div>
+          </div>
+        </div>
+        <div class="video-box">
+          <span class="video-label"><span class="dot"></span>ちょす動画：ピュアゴールドのオーナーズクラブ</span>
+          <video controls playsinline preload="metadata" poster="assets/poster-smartship-chosu-04-puregold.jpg" src="assets/smartship-chosu-04-puregold.mp4"></video>
+        </div>
+      </section>
+
+      <!-- ===== 5. 締め ===== -->
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-num num-purple">5</span>
+          <h2>基本の条件は「110」</h2>
+        </div>
+        <p>キャナウェイからの報酬を得るための基本的な条件が、<strong class="hl">自分が110ポイント分の購入をすること</strong>です。ビジネスとして考えている方は、自動的にオーナーズクラブが付いてきます。</p>
+        <div class="stars">
+          <div class="star-item"><span class="star">★</span>お友達に<br />喜んでもらえる</div>
+          <div class="star-item"><span class="star">★</span>自分のチームが<br />大きくなる</div>
+          <div class="star-item"><span class="star">★</span>安定収入に<br />なる</div>
+        </div>
+        <div class="callout callout-green">
+          <p>一度お伝えした方にも、もう一度お伝えください。皆さまが安心して製品をご利用いただけるよう、今月も余裕を持ったご確認をお願いいたします。いつもありがとうございます。</p>
+        </div>
+      </section>
+
+      <div class="divider-chosu">
+        <img src="assets/chosu-good.png" alt="" />
+      </div>
+
+      <footer>
+        <p>制作者：<span class="creator">神吉弘子（HIROKO KANKI）</span></p>
+        <p>いつもご協力いただき、ありがとうございます <span class="heart">💖</span></p>
+      </footer>
+
+    </div>
+  </body>
+</html>
