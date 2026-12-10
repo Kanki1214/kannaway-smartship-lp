@@ -191,6 +191,31 @@
 
       .note-small { font-size: .82rem; color: var(--ink-soft); margin-top: 14px; }
 
+      /* ---------- Steps flow ---------- */
+      .steps { display: flex; flex-direction: column; margin: 14px 0 6px; }
+      .step {
+        display: flex; align-items: center; gap: 12px;
+        background: var(--blue-soft);
+        border-radius: 14px;
+        padding: 10px 16px;
+        font-weight: 700;
+        line-height: 1.6;
+      }
+      .step .step-no {
+        flex: none;
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--blue); color: #fff;
+        display: grid; place-items: center;
+        font-weight: 800; font-size: .9rem;
+      }
+      .step-arrow {
+        text-align: center;
+        color: var(--blue);
+        font-size: 1rem; font-weight: 800;
+        line-height: 1.3;
+        padding: 3px 0 3px 14px;
+      }
+
       /* ---------- Check cards ---------- */
       .check-grid { display: grid; gap: 14px; margin: 16px 0 6px; }
       @media (min-width: 640px) { .check-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -311,6 +336,21 @@
           </div>
         </div>
         <p>当日付で設定される場合は、<strong class="hl">22時頃まで</strong>を目安にお手続きをお願いいたします。</p>
+
+        <h3>製品の変更とお支払いについて</h3>
+        <p>スマートシップは、<strong class="hl">毎月製品を変更できます</strong>。変更したいときは、次の手順でお手続きください。</p>
+        <div class="steps">
+          <div class="step"><span class="step-no">1</span>マイページにログイン</div>
+          <div class="step-arrow">↓</div>
+          <div class="step"><span class="step-no">2</span>スマートシップ</div>
+          <div class="step-arrow">↓</div>
+          <div class="step"><span class="step-no">3</span>スマートシップの停止</div>
+          <div class="step-arrow">↓</div>
+          <div class="step"><span class="step-no">4</span>商品を選び直し</div>
+          <div class="step-arrow">↓</div>
+          <div class="step"><span class="step-no">5</span>スマートシップの開始</div>
+        </div>
+        <p>また、スマートシップのお支払いは、クレジットカードでもできますが、<strong class="hl">キャナウェイの報酬のeWalletを充てることも可能です</strong>。</p>
 
         <h3>ご注文後の確認もお忘れなく</h3>
         <p>設定しただけで安心せず、<strong class="hl">翌日には必ず購入履歴、または注文確認メールをご確認ください</strong>。カード決済やシステム上の問題など、予期せぬトラブルが発生する可能性があります。万が一、注文が正常に完了していない場合でも、早期に発見することで対応できる可能性が高まります。</p>
