@@ -291,6 +291,22 @@
         font-size: .9rem;
       }
       footer .creator { font-weight: 800; color: var(--ink); letter-spacing: .04em; }
+      footer a.creator { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+      footer a.creator:hover, footer a.creator:focus-visible { color: var(--pink); }
+      footer .card-link {
+        display: inline-block;
+        margin-top: 10px;
+        background: var(--pink-soft);
+        color: var(--pink);
+        font-weight: 800;
+        font-size: .92rem;
+        text-decoration: none;
+        border: 2px solid var(--pink);
+        border-radius: 999px;
+        padding: 8px 22px;
+        box-shadow: var(--shadow);
+      }
+      footer .card-link:hover, footer .card-link:focus-visible { background: var(--pink); color: #fff; }
       footer .heart { color: var(--pink); }
     </style>
   </head>
@@ -322,7 +338,7 @@
         </ul>
         <div class="video-box">
           <span class="video-label"><span class="dot"></span>スマートシップ編</span>
-          <video controls playsinline preload="metadata" poster="assets/poster-smartship-chosu-02a-smartship.jpg" src="assets/smartship-chosu-02-joined.mp4"></video>
+          <video controls playsinline preload="metadata" poster="assets/poster-smartship-chosu-02-v3.jpg" src="assets/smartship-chosu-02-v3.mp4"></video>
         </div>
 
         <h3>本日中にご確認いただきたい3項目</h3>
@@ -491,7 +507,8 @@
       </div>
 
       <footer>
-        <p>制作者：<span class="creator">神吉弘子（HIROKO KANKI）</span></p>
+        <p>制作者：<a class="creator" href="https://kanki1214.github.io/kanki-card/" target="_blank" rel="noopener noreferrer">神吉弘子（HIROKO KANKI）</a></p>
+        <p><a class="card-link" href="https://kanki1214.github.io/kanki-card/" target="_blank" rel="noopener noreferrer">神吉弘子のデジタル名刺はこちら ›</a></p>
         <p>いつもご協力いただき、ありがとうございます <span class="heart">💖</span></p>
       </footer>
 
